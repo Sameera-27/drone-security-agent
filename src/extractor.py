@@ -9,10 +9,14 @@ from src.models import Event, Frame
 
 PERSON_WORDS = {"person", "man", "woman", "people", "intruder", "pedestrian"}
 ANIMAL_WORDS = {"dog", "cat", "cow", "animal"}
-# Ordered by priority: "pickup truck" should be labelled "pickup", not "truck".
-VEHICLE_WORDS = ["pickup", "truck", "van", "car", "motorcycle", "bike", "vehicle"]
+# Vehicle word -> query category. Dict order = priority ("pickup truck" -> "pickup").
+VEHICLE_KINDS = {
+    "pickup": "truck", "truck": "truck", "van": "van", "car": "car",
+    "motorcycle": "motorcycle", "bike": "motorcycle", "vehicle": "vehicle",
+}
 COLOR_WORDS = {"red", "blue", "white", "black", "grey", "gray", "silver", "green", "yellow"}
-VEHICLE_MODELS = {"f150": "Ford F150"}  # known models we can name precisely
+# Known models: token -> (display name, category)
+VEHICLE_MODELS = {"f150": ("Ford F150", "truck")}
 
 
 def tokenize(text: str) -> list[str]:
@@ -26,32 +30,35 @@ def extract_events(frame: Frame) -> list[Event]:
     word_set = set(words)
     events = []
 
-    def make_event(object_type: str, label: str, color: str | None = None) -> Event:
+    def make_event(object_type: str, label: str, kind: str, color: str | None = None) -> Event:
         return Event(frame_id=frame.frame_id, timestamp=frame.timestamp, zone=frame.zone,
-                     object_type=object_type, label=label, color=color)
+                     object_type=object_type, label=label, color=color, kind=kind)
 
-    if word_set & PERSON_WORDS:            # & = set intersection: any word in common?
-        events.append(make_event("person", "person"))
+    if word_set & PERSON_WORDS:
+        events.append(make_event("person", "person", "person"))
 
     vehicle = describe_vehicle(words, word_set)
     if vehicle is not None:
-        label, color = vehicle
-        events.append(make_event("vehicle", label, color))
+        label, kind, color = vehicle
+        events.append(make_event("vehicle", label, kind, color))
 
     animal = next((w for w in words if w in ANIMAL_WORDS), None)
     if animal is not None:
-        events.append(make_event("animal", animal))
+        events.append(make_event("animal", animal, animal))
 
     return events
 
 
-def describe_vehicle(words: list[str], word_set: set[str]) -> tuple[str, str | None] | None:
-    """Build a vehicle label like 'blue Ford F150' or 'white van', or None if no vehicle."""
+def describe_vehicle(words: list[str], word_set: set[str]) -> tuple[str, str, str | None] | None:
+    """Return (label, kind, color) e.g. ('blue Ford F150', 'truck', 'blue'), or None."""
     model = next((VEHICLE_MODELS[w] for w in words if w in VEHICLE_MODELS), None)
-    kind = next((v for v in VEHICLE_WORDS if v in word_set), None)
-    if model is None and kind is None:
+    word = next((v for v in VEHICLE_KINDS if v in word_set), None)
+    if model is None and word is None:
         return None
     color = next((w for w in words if w in COLOR_WORDS), None)
-    name = model or kind                    # prefer the precise model name if we have it
+    if model is not None:
+        name, kind = model
+    else:
+        name, kind = word, VEHICLE_KINDS[word]
     label = f"{color} {name}" if color else name
-    return label, color
+    return label, kind, color

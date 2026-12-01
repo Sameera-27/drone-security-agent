@@ -42,3 +42,8 @@ def test_event_copies_time_and_zone_from_frame():
     event = extract_events(make_frame("Person at the gate", zone="Main Gate", hhmm="00:01"))[0]
     assert event.zone == "Main Gate"
     assert event.timestamp.strftime("%H:%M") == "00:01"
+
+
+def test_vehicle_kind_supports_truck_queries():
+    assert extract_events(make_frame("Blue Ford F150 parked at the garage"))[0].kind == "truck"
+    assert extract_events(make_frame("White car leaving"))[0].kind == "car"

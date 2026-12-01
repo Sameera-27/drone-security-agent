@@ -53,6 +53,7 @@ class Event:
     object_type: str            # "person", "vehicle" or "animal"
     label: str                  # readable name, e.g. "blue truck", "person"
     color: str | None = None    # e.g. "blue"; None if unknown
+    kind: str | None = None     # query category: "truck", "car", "person", "dog"...
     visit_count: int = 1        # filled in later by the context manager
 
     def log_line(self) -> str:
