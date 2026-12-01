@@ -74,3 +74,4 @@ def describe_vehicle(words: list[str], word_set: set[str]) -> tuple[str, str, st
         name, kind = word, VEHICLE_KINDS[word]
     label = f"{color} {name}" if color else name
     return label, kind, color
+

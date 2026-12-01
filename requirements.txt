@@ -1,5 +1,6 @@
 --extra-index-url https://download.pytorch.org/whl/cpu
 pytest>=8.0
+pytest-cov
 langchain>=1.0
 langchain-groq
 python-dotenv

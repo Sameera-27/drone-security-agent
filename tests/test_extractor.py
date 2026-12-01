@@ -47,3 +47,11 @@ def test_event_copies_time_and_zone_from_frame():
 def test_vehicle_kind_supports_truck_queries():
     assert extract_events(make_frame("Blue Ford F150 parked at the garage"))[0].kind == "truck"
     assert extract_events(make_frame("White car leaving"))[0].kind == "car"
+
+
+def test_plurals_are_normalised():
+    cars = extract_events(make_frame("a parking lot full of cars"))
+    assert [e.kind for e in cars] == ["car"]
+
+    men = extract_events(make_frame("two men walking near the gate"))
+    assert [e.kind for e in men] == ["person"]
