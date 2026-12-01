@@ -1,0 +1,11 @@
+{
+  "name": "Night intrusion with low battery",
+  "date": "2026-12-01",
+  "start_battery_pct": 25,
+  "frames": [
+    {"time": "22:10", "zone": "Perimeter Fence", "description": "Person crawling under the perimeter fence"},
+    {"time": "22:12", "zone": "Perimeter Fence", "description": "Person still crouching near the perimeter fence"},
+    {"time": "22:15", "zone": "Back Yard",       "description": "Person breaking a window at the back yard", "battery_pct": 18},
+    {"time": "22:20", "zone": "Main Gate",       "description": "Black car waiting at the main gate with engine running"}
+  ]
+}

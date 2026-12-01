@@ -1,22 +1,25 @@
-"""Runs the pipeline on a scenario: simulate -> extract -> remember -> log.
+"""Runs the pipeline on a scenario: simulate -> extract -> remember -> alert.
 
 Usage:
     python -m src.main data/scenarios/day_patrol.json --delay 0.3
 """
 import argparse
 
+from src.alerts import AlertEngine
 from src.context import ContextManager
 from src.extractor import extract_events
-from src.models import Event, Frame
+from src.models import Alert, Event, Frame
 from src.simulator import build_frames, load_scenario, stream_frames
 
 
-def process_frame(frame: Frame, context: ContextManager) -> list[Event]:
-    """All per-frame work happens here (later phases add alerts and indexing)."""
+def process_frame(frame: Frame, context: ContextManager,
+                  engine: AlertEngine) -> tuple[list[Event], list[Alert]]:
+    """All per-frame work: extract events, update memory, check rules."""
     events = extract_events(frame)
     for event in events:
-        context.update(event)
-    return events
+        context.update(event)          # must run first: rules use visit counts / dwell time
+    alerts = engine.check(frame, events, context)
+    return events, alerts
 
 
 def main():
@@ -26,17 +29,22 @@ def main():
     args = parser.parse_args()
 
     frames = build_frames(load_scenario(args.scenario))
-    context = ContextManager()
+    context, engine = ContextManager(), AlertEngine()
+    total_alerts = 0
 
     for frame in stream_frames(frames, args.delay):
         print(f"\n[Frame {frame.frame_id}] {frame.timestamp:%H:%M} {frame.zone}: {frame.description}")
-        events = process_frame(frame, context)
+        events, alerts = process_frame(frame, context, engine)
         if not events:
             print("   (no objects detected)")
         for event in events:
             print(f"   LOG: {event.log_line()}")
+        for alert in alerts:
+            print(f"   >>> {alert}")
+        total_alerts += len(alerts)
 
     print("\n" + context.summary())
+    print(f"Total alerts: {total_alerts}")
 
 
 if __name__ == "__main__":
