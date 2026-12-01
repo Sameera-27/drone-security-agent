@@ -1,0 +1,19 @@
+{
+  "name": "Normal day with night incidents",
+  "date": "2026-12-01",
+  "start_battery_pct": 100,
+  "frames": [
+    {"time": "00:00", "zone": "Main Gate",       "description": "Person standing near the main gate"},
+    {"time": "00:01", "zone": "Main Gate",       "description": "Person still standing near the main gate, looking around"},
+    {"time": "00:03", "zone": "Main Gate",       "description": "Person in dark clothes standing at the main gate"},
+    {"time": "02:15", "zone": "Perimeter Fence", "description": "No activity, fence intact"},
+    {"time": "06:30", "zone": "Driveway",        "description": "White delivery van parked in the driveway"},
+    {"time": "08:10", "zone": "Driveway",        "description": "White car leaving through the driveway"},
+    {"time": "12:00", "zone": "Garage",          "description": "Blue Ford F150 parked at the garage"},
+    {"time": "12:30", "zone": "Back Yard",       "description": "Dog running across the back yard"},
+    {"time": "15:45", "zone": "Main Gate",       "description": "Person delivering a package at the main gate"},
+    {"time": "17:30", "zone": "Garage",          "description": "Blue Ford F150 entering the garage"},
+    {"time": "21:00", "zone": "Perimeter Fence", "description": "No activity along the fence"},
+    {"time": "23:40", "zone": "Back Yard",       "description": "Person climbing over the back yard fence"}
+  ]
+}
