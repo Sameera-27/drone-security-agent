@@ -65,7 +65,9 @@ def to_ts(value: datetime | str) -> str:
 class Indexer:
     def __init__(self, db_path: str = ":memory:"):
         # ":memory:" = temporary database in RAM (used by tests)
-        self.conn = sqlite3.connect(db_path)
+        # check_same_thread=False: the LangChain agent runs tools in worker threads.
+        # Safe here because Python's sqlite3 is built in serialized (thread-safe) mode.
+        self.conn = sqlite3.connect(db_path, check_same_thread=False)
         self.conn.row_factory = sqlite3.Row   # rows behave like dicts: row["zone"]
         self.conn.executescript(SCHEMA)
 
@@ -165,7 +167,17 @@ class Indexer:
         """Free-text search in frame descriptions (full scan: no index can help LIKE '%x%')."""
         return self._query("SELECT * FROM frames WHERE description LIKE ? ORDER BY timestamp LIMIT ?",
                            [f"%{text}%", limit])
+    def time_range(self) -> tuple[str | None, str | None]:
+        """First and last frame timestamps of the patrol."""
+        row = self.conn.execute("SELECT MIN(timestamp), MAX(timestamp) FROM frames").fetchone()
+        return row[0], row[1]
 
+    def repeat_vehicles(self) -> list[dict]:
+        """Vehicles seen on more than one visit, most visits first."""
+        return self._query(
+            "SELECT label, MAX(visit_count) AS visits FROM events "
+            "WHERE object_type = 'vehicle' GROUP BY label HAVING MAX(visit_count) > 1 "
+            "ORDER BY visits DESC", [])
     def stats(self) -> dict:
         count = lambda sql: self.conn.execute(sql).fetchone()[0]
         return {

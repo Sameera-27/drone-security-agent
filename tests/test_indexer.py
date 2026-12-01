@@ -70,3 +70,11 @@ def test_stats_counts(index):
 def test_reset_clears_everything(index):
     index.reset()
     assert index.stats()["frames"] == 0 and index.stats()["alerts"] == 0
+
+
+def test_index_usable_from_another_thread(index):
+    # Regression test: the agent calls tools from worker threads.
+    from concurrent.futures import ThreadPoolExecutor
+    with ThreadPoolExecutor() as pool:
+        rows = pool.submit(index.get_events, kind="truck").result()
+    assert len(rows) == 2
