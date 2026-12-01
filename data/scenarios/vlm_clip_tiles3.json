@@ -1,0 +1,93 @@
+{
+  "name": "VLM captions of clip.mp4",
+  "date": "2026-12-01",
+  "start_battery_pct": 90,
+  "source": "vlm",
+  "frames": [
+    {
+      "time": "12:00:00",
+      "zone": "Main Gate",
+      "description": "a parking lot with cars parked in it; a parking lot with many cars parked in it; a crowd of people standing around a parking lot; a car is parked on the side of a road; a group of people standing around a parking lot; a parking lot with several parked cars; a red car parked in a parking lot; a parking lot with several cars parked in it"
+    },
+    {
+      "time": "12:00:02",
+      "zone": "Main Gate",
+      "description": "a parking lot with many cars parked in it; a crowd of people standing around a car; a car is parked in a parking lot; a group of people standing around a parking lot; a parking lot with several cars parked in it; a parking lot with several parked cars; a parking lot with cars parked in it"
+    },
+    {
+      "time": "12:00:04",
+      "zone": "Main Gate",
+      "description": "a parking lot with many cars parked in it; a crowd of people standing around a car; a car is seen in this aerial image from the video; a group of people standing around a parking lot; a parking lot with several cars parked in it; a car is parked in a parking lot; a parking lot with several parked cars; a parking lot full of cars"
+    },
+    {
+      "time": "12:00:06",
+      "zone": "Main Gate",
+      "description": "a parking lot with many cars parked in it; a parking lot filled with cars and people; a crowd of people standing around a parking lot; a car is parked in a parking lot; a parking lot with cars parked in it; a group of people walking around a parking lot; a white truck parked in a parking lot"
+    },
+    {
+      "time": "12:00:08",
+      "zone": "Main Gate",
+      "description": "a parking lot with many cars parked in it; a parking lot full of cars; a group of cars parked in a parking lot; a parking lot with several cars parked in it; a crowd of people standing around a parking lot; a car is parked in a parking lot; a group of people standing around a car"
+    },
+    {
+      "time": "12:00:10",
+      "zone": "Main Gate",
+      "description": "a parking lot filled with cars and people; a parking lot full of cars; a woman is standing in front of a car; a parking lot with many cars parked in it; a crowd of people standing around a parking lot; a car is parked in a parking lot; a group of people standing in a parking; a group of cars parked in a parking lot"
+    },
+    {
+      "time": "12:00:12",
+      "zone": "Main Gate",
+      "description": "a parking lot filled with cars and people; a parking lot full of cars; a parking lot full of cars and people; a woman walking across a parking lot; a parking lot with many cars parked in it; a group of people standing around a parking lot; a car is parked in a parking lot; a parking lot with cars parked in it; a group of people walking across a parking lot"
+    },
+    {
+      "time": "12:00:14",
+      "zone": "Main Gate",
+      "description": "a parking lot with cars parked in it; a parking lot full of cars; a lot of cars in a parking lot; a parking lot with many cars parked in it; a group of people standing around a parking lot; a red car parked in a parking with people; a parking lot with several cars parked in it"
+    },
+    {
+      "time": "12:00:16",
+      "zone": "Main Gate",
+      "description": "a parking lot with many cars parked in it; a parking lot full of cars; a parking lot with several cars parked in it; a parking lot with cars parked in it; a group of people standing around a fire truck; a group of people standing around a parking lot"
+    },
+    {
+      "time": "12:00:18",
+      "zone": "Main Gate",
+      "description": "a parking lot filled with cars and people; a parking lot full of cars; a parking lot with many cars parked in it; a parking lot with cars parked in it; a group of people standing around a parking lot; a red car is parked in a parking lot"
+    },
+    {
+      "time": "12:00:20",
+      "zone": "Main Gate",
+      "description": "a parking lot full of cars; a lot of cars are parked in a parking lot; a parking lot with cars parked in it; a parking lot with many cars parked in it; the cars in the movie fast and furious; a parking lot with several cars parked in it"
+    },
+    {
+      "time": "12:00:22",
+      "zone": "Main Gate",
+      "description": "a parking lot full of cars; a lot of cars are parked in a parking lot; a parking lot with many cars parked in it; a group of people standing around a parking lot; a group of cars parked in a parking lot; a parking lot with several cars parked in it"
+    },
+    {
+      "time": "12:00:24",
+      "zone": "Main Gate",
+      "description": "a parking lot full of cars; a crowd of people standing around a parking lot; a parking lot with many cars parked in it; a group of people standing in a parking lot; a group of people standing around a car; a group of cars parked in a parking lot; a car is parked in a parking lot"
+    },
+    {
+      "time": "12:00:26",
+      "zone": "Main Gate",
+      "description": "a parking lot full of cars; a group of people standing around a parking lot; a parking lot with many cars parked in it; a group of cars parked in a parking lot; a woman is seen in the middle of a parking lot; a group of people standing around a car"
+    },
+    {
+      "time": "12:00:28",
+      "zone": "Main Gate",
+      "description": "a parking lot full of cars; a crowd of people standing around a parking lot; a group of cars parked in a parking lot; a parking lot with many cars parked in it; a man is walking across a parking lot; a group of people standing around a parking lot; a car is seen in this aerial image from the video; a man is seen in the middle of a parking lot; a group of people standing around a car"
+    },
+    {
+      "time": "12:00:30",
+      "zone": "Main Gate",
+      "description": "a parking lot full of cars; a crowd of people standing around a parking lot; a group of cars parked in a parking lot; a parking lot with many cars parked in it; a group of people standing around a parking lot; a man is seen in the middle of a parking lot; a man is seen walking across the intersection of a street; a red car is parked in a parking lot"
+    },
+    {
+      "time": "12:00:32",
+      "zone": "Main Gate",
+      "description": "a parking lot full of cars and people; a crowd of people standing around a parking lot; a man standing in front of a car in a parking; a parking lot with many cars parked in it; a group of people standing around a car; a woman is walking across the parking lot; a parking lot with several cars parked in it; a man is seen walking through a parking lot; a white car is parked in a parking lot"
+    }
+  ]
+}

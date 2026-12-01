@@ -1,0 +1,93 @@
+{
+  "name": "VLM captions of clip.mp4",
+  "date": "2026-12-01",
+  "start_battery_pct": 90,
+  "source": "vlm",
+  "frames": [
+    {
+      "time": "12:00:00",
+      "zone": "Main Gate",
+      "description": "a parking lot full of cars"
+    },
+    {
+      "time": "12:00:02",
+      "zone": "Main Gate",
+      "description": "a parking lot full of cars"
+    },
+    {
+      "time": "12:00:04",
+      "zone": "Main Gate",
+      "description": "a parking lot full of cars"
+    },
+    {
+      "time": "12:00:06",
+      "zone": "Main Gate",
+      "description": "a parking lot full of cars"
+    },
+    {
+      "time": "12:00:08",
+      "zone": "Main Gate",
+      "description": "a parking lot full of cars"
+    },
+    {
+      "time": "12:00:10",
+      "zone": "Main Gate",
+      "description": "a parking lot full of cars"
+    },
+    {
+      "time": "12:00:12",
+      "zone": "Main Gate",
+      "description": "a lot of cars"
+    },
+    {
+      "time": "12:00:14",
+      "zone": "Main Gate",
+      "description": "a parking lot full of cars"
+    },
+    {
+      "time": "12:00:16",
+      "zone": "Main Gate",
+      "description": "a parking lot full of cars"
+    },
+    {
+      "time": "12:00:18",
+      "zone": "Main Gate",
+      "description": "a parking lot full of cars"
+    },
+    {
+      "time": "12:00:20",
+      "zone": "Main Gate",
+      "description": "a parking lot full of cars"
+    },
+    {
+      "time": "12:00:22",
+      "zone": "Main Gate",
+      "description": "a parking lot full of cars"
+    },
+    {
+      "time": "12:00:24",
+      "zone": "Main Gate",
+      "description": "a parking lot full of cars"
+    },
+    {
+      "time": "12:00:26",
+      "zone": "Main Gate",
+      "description": "a lot of cars"
+    },
+    {
+      "time": "12:00:28",
+      "zone": "Main Gate",
+      "description": "a lot of cars"
+    },
+    {
+      "time": "12:00:30",
+      "zone": "Main Gate",
+      "description": "a lot of cars"
+    },
+    {
+      "time": "12:00:32",
+      "zone": "Main Gate",
+      "description": "a lot of cars"
+    }
+  ]
+}

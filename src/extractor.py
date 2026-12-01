@@ -7,7 +7,7 @@ import re
 
 from src.models import Event, Frame
 
-PERSON_WORDS = {"person", "man", "woman", "people", "intruder", "pedestrian"}
+PERSON_WORDS = {"person", "man", "woman","child", "people", "intruder", "pedestrian"}
 ANIMAL_WORDS = {"dog", "cat", "cow", "animal"}
 # Vehicle word -> query category. Dict order = priority ("pickup truck" -> "pickup").
 VEHICLE_KINDS = {
@@ -18,6 +18,18 @@ COLOR_WORDS = {"red", "blue", "white", "black", "grey", "gray", "silver", "green
 # Known models: token -> (display name, category)
 VEHICLE_MODELS = {"f150": ("Ford F150", "truck")}
 
+# Irregular plurals BLIP commonly uses.
+IRREGULAR_PLURALS = {"men": "man", "women": "woman", "children": "child"}
+KNOWN_WORDS = PERSON_WORDS | ANIMAL_WORDS | set(VEHICLE_KINDS)
+
+
+def normalize(word: str) -> str:
+    """Turn simple plurals into singular: 'cars' -> 'car', 'men' -> 'man'."""
+    if word in IRREGULAR_PLURALS:
+        return IRREGULAR_PLURALS[word]
+    if word.endswith("s") and word[:-1] in KNOWN_WORDS:
+        return word[:-1]
+    return word
 
 def tokenize(text: str) -> list[str]:
     """Lowercase the text and split it into words ("F150," -> "f150")."""
@@ -26,7 +38,7 @@ def tokenize(text: str) -> list[str]:
 
 def extract_events(frame: Frame) -> list[Event]:
     """Return one Event per object type found in the frame description."""
-    words = tokenize(frame.description)
+    words = [normalize(w) for w in tokenize(frame.description)]
     word_set = set(words)
     events = []
 

@@ -1,4 +1,9 @@
+--extra-index-url https://download.pytorch.org/whl/cpu
 pytest>=8.0
 langchain>=1.0
 langchain-groq
 python-dotenv
+torch
+transformers
+pillow
+opencv-python

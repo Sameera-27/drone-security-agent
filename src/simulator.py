@@ -40,7 +40,7 @@ def build_frames(scenario: dict) -> list[Frame]:
         if zone not in ZONE_COORDS:
             raise ValueError(f"Frame {frame_id}: unknown zone '{zone}'")
 
-        timestamp = datetime.strptime(f"{scenario['date']} {item['time']}", "%Y-%m-%d %H:%M")
+        timestamp = datetime.fromisoformat(f"{scenario['date']} {item['time']}")  # HH:MM or HH:MM:SS
         if previous_time is not None and timestamp < previous_time:
             raise ValueError(f"Frame {frame_id}: time {item['time']} is earlier than the previous frame")
         previous_time = timestamp

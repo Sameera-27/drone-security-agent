@@ -1,0 +1,93 @@
+{
+  "name": "VLM captions of clip.mp4",
+  "date": "2026-12-01",
+  "start_battery_pct": 90,
+  "source": "vlm",
+  "frames": [
+    {
+      "time": "12:00:00",
+      "zone": "Main Gate",
+      "description": "a parking lot full of cars and people; a parking lot with several parked cars; a parking lot full of cars"
+    },
+    {
+      "time": "12:00:02",
+      "zone": "Main Gate",
+      "description": "a parking lot full of cars; a parking lot full of cars and people; a parking lot with parked cars and a fire hydra"
+    },
+    {
+      "time": "12:00:04",
+      "zone": "Main Gate",
+      "description": "a parking lot full of cars; a parking lot with many cars parked in it; a group of people standing around a parking lot"
+    },
+    {
+      "time": "12:00:06",
+      "zone": "Main Gate",
+      "description": "a parking lot with cars parked in it; a parking lot full of cars and people; a group of people standing around a parking lot; a parking lot with several cars parked in it"
+    },
+    {
+      "time": "12:00:08",
+      "zone": "Main Gate",
+      "description": "a parking lot full of cars; a parking lot full of cars and people; a group of people standing around a parking lot; a parking lot with several cars parked in it"
+    },
+    {
+      "time": "12:00:10",
+      "zone": "Main Gate",
+      "description": "a parking lot full of cars; a parking lot full of cars and people; a parking lot with cars parked in it"
+    },
+    {
+      "time": "12:00:12",
+      "zone": "Main Gate",
+      "description": "a parking lot full of cars; a parking lot full of cars and people; a parking lot with cars parked in it; a parking lot with cars and people walking around"
+    },
+    {
+      "time": "12:00:14",
+      "zone": "Main Gate",
+      "description": "a parking lot full of cars; a parking lot full of cars and people; a parking lot with cars and people standing around; a parking lot with many cars parked in it"
+    },
+    {
+      "time": "12:00:16",
+      "zone": "Main Gate",
+      "description": "a parking lot full of cars; a lot of cars in a parking lot; a parking lot with cars parked in it; a parking lot with many cars parked in it"
+    },
+    {
+      "time": "12:00:18",
+      "zone": "Main Gate",
+      "description": "a parking lot full of cars; a lot of cars in a parking lot; a parking lot with cars parked in it; a parking lot with many cars parked in it"
+    },
+    {
+      "time": "12:00:20",
+      "zone": "Main Gate",
+      "description": "a parking lot full of cars; a parking lot with many cars parked in it; a parking lot with cars parked in it"
+    },
+    {
+      "time": "12:00:22",
+      "zone": "Main Gate",
+      "description": "a parking lot full of cars; a lot of cars in a parking lot; a parking lot with many cars parked in it; a parking lot with cars parked in it"
+    },
+    {
+      "time": "12:00:24",
+      "zone": "Main Gate",
+      "description": "a parking lot full of cars; a parking lot with many cars parked in it; a parking lot with cars and people standing around"
+    },
+    {
+      "time": "12:00:26",
+      "zone": "Main Gate",
+      "description": "a parking lot full of cars; a group of people standing around a parking lot"
+    },
+    {
+      "time": "12:00:28",
+      "zone": "Main Gate",
+      "description": "a parking lot full of cars; a parking lot with many cars parked in it; a group of people standing around a parking lot"
+    },
+    {
+      "time": "12:00:30",
+      "zone": "Main Gate",
+      "description": "a parking lot full of cars and people; a parking lot full of cars; a parking lot with many cars parked in it; a group of people standing around a parking lot"
+    },
+    {
+      "time": "12:00:32",
+      "zone": "Main Gate",
+      "description": "a parking lot full of cars and people; a parking lot with many cars parked in it; a group of cars parked in a parking lot"
+    }
+  ]
+}
