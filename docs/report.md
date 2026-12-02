@@ -1,8 +1,10 @@
 # Drone Security Analyst Agent: Project Report
 
 **Candidate:** Sameera Gummidipudi · **Role:** AI Engineer · **Date:** 3 December 2026
+
 **Repository:** https://github.com/Sameera-27/drone-security-agent (private, shared with assignments@flytbase.com)
-**Demo videos:** <link to folder or individual links>
+
+**Demo videos:** (links to be added)
 
 ---
 
