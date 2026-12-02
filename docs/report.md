@@ -43,6 +43,7 @@ Key requirements (full spec: `docs/feature_spec.md`):
 2. Rule-based real-time alerts with severity.
 3. A queryable frame index plus an AI agent for questions, summaries and recommendations.
 
+
 ## 3. Architecture
 
 ![Architecture](images/architecture.png)
