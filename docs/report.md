@@ -1,6 +1,6 @@
 # Drone Security Analyst Agent: Project Report
 
-**Candidate:** Sameera Gummidipudi · **Role:** AI Engineer · **Date:** 3 December 2026
+**Candidate:** Sameera Gummidipudi · **Role:** AI Engineer · **Date:** 2 December 2026
 
 **Repository:** https://github.com/Sameera-27/drone-security-agent (private, shared with assignments@flytbase.com)
 
@@ -42,6 +42,7 @@ Key requirements (full spec: `docs/feature_spec.md`):
 1. Event logging with context (time, zone, repeat visits).
 2. Rule-based real-time alerts with severity.
 3. A queryable frame index plus an AI agent for questions, summaries and recommendations.
+
 
 
 ## 3. Architecture
