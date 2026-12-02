@@ -22,7 +22,7 @@ tile captions are joined with ";".
 | Setting | Seconds/frame | Frames with person | Frames with vehicle | Example caption |
 |---|---|---|---|---|
 | Whole frame (1×1) | 0.87 | 0/17 | 17/17 | a parking lot full of cars |
-| 2×2 tiles | 2.76 | 13/17 | 17/17 | <copy one from vlm_clip_tiles2.json> |
+| 2×2 tiles | 2.76 | 13/17 | 17/17 | a parking lot full of cars; a parking lot with many cars parked in it; a group of people standing around a parking lot |
 | 3×3 tiles | 5.95 | 16/17 | 17/17 | a crowd of people standing around a parking lot; a woman is standing in front of a car; a parking lot full of cars; … |
 
 "Frames with person" counts frames in which a person was mentioned, not individual people.
