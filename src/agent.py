@@ -128,7 +128,12 @@ def build_tools(indexer: Indexer) -> list:
 def build_agent(indexer: Indexer):
     if not os.getenv("GROQ_API_KEY"):
         raise SystemExit("GROQ_API_KEY is missing. Copy .env.example to .env and add your key.")
-    model = ChatGroq(model=os.getenv("GROQ_MODEL", DEFAULT_MODEL), temperature=0)
+    model = ChatGroq(
+        model=os.getenv("GROQ_MODEL", DEFAULT_MODEL),
+        temperature=0,
+        reasoning_format="hidden",   # don't mix the model's internal reasoning into the answer
+        reasoning_effort="medium",   # less over-thinking = shorter, cleaner, fewer tokens
+    )
     return create_agent(
         model=model,
         tools=build_tools(indexer),

@@ -114,12 +114,20 @@ class Indexer:
 
     @staticmethod
     def _add_time_filters(sql: str, params: list, start, end) -> str:
-        if start:
+        start_ts = to_ts(start) if start else None
+        end_ts = to_ts(end) if end else None
+        if start_ts and end_ts and start_ts > end_ts:
+            # Window wraps past midnight (e.g. 22:00-05:00): match either side.
+            # Valid because one patrol covers a single day.
+            sql += " AND (timestamp >= ? OR timestamp <= ?)"
+            params.extend([start_ts, end_ts])
+            return sql
+        if start_ts:
             sql += " AND timestamp >= ?"
-            params.append(to_ts(start))
-        if end:
+            params.append(start_ts)
+        if end_ts:
             sql += " AND timestamp <= ?"
-            params.append(to_ts(end))
+            params.append(end_ts)
         return sql
 
     def get_events(self, object_type=None, kind=None, label=None, zone=None,

@@ -155,7 +155,7 @@ care whether a description was hand-written or produced by the VLM.
 | BLIP-base on CPU | 0.87 s/frame |
 | Tiling experiment (real 4K video) | People detected in 0/17 frames (whole frame) → 13/17 (2×2 tiles) → 16/17 (3×3 tiles) |
 | Real video alerts | 0 alerts: correct for a 34-second daytime scene with no suspicious activity |
-| Agent evaluation | <x>/9 correct (docs/agent_eval.md) |
+| Agent evaluation | 9/9 correct (docs/agent_eval.md) |
 
 Details: [`docs/testing.md`](docs/testing.md), [`docs/experiments.md`](docs/experiments.md),
 [`docs/agent_eval.md`](docs/agent_eval.md).

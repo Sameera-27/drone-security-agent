@@ -99,8 +99,10 @@ Observations:
 
 ## 8. Agent evaluation
 
-See `docs/agent_eval.md`: <x>/9 questions answered correctly with model `<your GROQ_MODEL>`. Hallucination check ("Was a helicopter seen?"): <passed / failed>. Notable issue: <one thing it got wrong, or "none">.
-
+See `docs/agent_eval.md`: **9/9** questions answered correctly with model `openai/gpt-oss-120b`.
+Hallucination check ("Was a helicopter seen?"): passed. Every answer used a tool call.
+The evaluation found two problems, both fixed and re-tested: a midnight-wrap bug in
+night-time queries, and reasoning text leaking into answers.
 ## 9. VLM evaluation
 
 See `docs/experiments.md`. BLIP-base averaged 0.87 s/frame on CPU over 17 sampled frames of a 34-second 4K aerial clip (Pexels 7409037). Whole-frame captions described the cars but missed the people. Tiling results: 2×2 detected people in <x>/17 frames at <x> s/frame; 3×3 detected people in <x>/17 frames at <x> s/frame.
@@ -114,6 +116,8 @@ See `docs/experiments.md`. BLIP-base averaged 0.87 s/frame on CPU over 17 sample
 | Real captions ("cars", "men") produced no events | Running BLIP output through the pipeline (0/17 frames produced events) | Plural normalisation |
 | Plural-handling branches had no test | Coverage report showed `extractor.py` lines uncovered | Added `test_plurals_are_normalised`; extractor now 100% |
 | BLIP missed small people in 4K aerial video | Comparing captions with the actual clip | Frame tiling experiment: <fill in: "people detected in X/17 frames with 3×3 tiling" OR "only partly helped; remains a limitation; an object detector would help"> |
+| Night query 22:00–05:00 returned nothing, so the agent wrongly said "nothing suspicious" | Agent evaluation, question 2 | Midnight-wrap handling in `_add_time_filters` (same bug class as `is_night`) + regression test |
+| gpt-oss reasoning text and garbage tokens leaked into answers | Agent evaluation | `reasoning_format="hidden"`, `reasoning_effort="medium"` (or switch model) |
 
 ## 11. Not covered / limitations
 

@@ -1,7 +1,7 @@
 # Drone Security Analyst Agent: Project Report
 
-**Candidate:** <Sameera Gummidipudi> · **Role:** AI Engineer · **Date:** <03-12-2026>
-**Repository:** <(https://github.com/Sameera-27/drone-security-agent.git)(private, shared with assignments@flytbase.com)>
+**Candidate:** Sameera Gummidipudi · **Role:** AI Engineer · **Date:** 3 December 2026
+**Repository:** https://github.com/Sameera-27/drone-security-agent (private, shared with assignments@flytbase.com)
 **Demo videos:** <link to folder or individual links>
 
 ---
@@ -21,10 +21,11 @@ The system has two input paths that produce the same frame format:
 2. **Real video**: a short 4K aerial clip, sampled with OpenCV and captioned on CPU by
    the BLIP-base vision-language model.
 
-Key results: 73 automated tests passing (72% coverage, 100% on rules, models and
+Key results: 74 automated tests passing (72% coverage, 100% on rules, models and
 extraction); ~41,000 frames/s pipeline throughput with millisecond indexed queries at
-100,000 frames; all 7 expected alerts in the emergency scenario; and a frame-tiling
-technique that raised person detection on real aerial video from 0/17 to 16/17 frames.
+100,000 frames; all 7 expected alerts in the emergency scenario; 9/9 correct answers in
+the agent evaluation; and a frame-tiling technique that raised person detection on real
+aerial video from 0/17 to 16/17 frames.
 
 ## 2. Problem and feature spec
 
@@ -82,7 +83,7 @@ More diagrams (per-frame sequence, agent tool-calling sequence): `docs/architect
   and cars), chosen because it looks like drone footage and contains both people and vehicles.
 - **Real-video telemetry**: the clip has none, so I supply the zone and start time.
 - **Thresholds**: night = 22:00–05:00; loitering = 2+ minutes in one zone; low battery
-  < 20%; a vehicle seen again after more than 10 minutes counts as a new visit.
+  below 20%; a vehicle seen again after more than 10 minutes counts as a new visit.
 - **Identity**: vehicles are matched by colour + model only. People cannot be told apart,
   so the system never claims "the same person returned".
 - **Hardware**: Windows laptop, 16 GB RAM, Intel CPU with Arc integrated graphics, no
@@ -107,8 +108,8 @@ frame into a grid and captioned each tile, which made people large enough to be 
 | 2×2 tiles | 2.76 | 13/17 | 17/17 |
 | 3×3 tiles | 5.95 | 16/17 | 17/17 |
 
-Trade-off: 3×3 tiling costs about 9× the captioning time, which is acceptable for offline
-processing but not for real time on a CPU.
+Trade-off: 2×2 tiling is about 3× slower and 3×3 about 7× slower than whole-frame captioning
+(5.95 vs 0.87 s/frame). That is acceptable for offline processing but not for real time on a CPU.
 
 **Why keyword extraction instead of an LLM per frame?** Descriptions are already text.
 Keyword rules are free, instant, deterministic and unit-testable. Real BLIP captions
@@ -130,6 +131,8 @@ requests a tool, my code executes it, and the result goes back to the LLM. Desig
 - Tools return errors as text (e.g. a bad time format) so the LLM can retry rather than crash.
 - System prompt rule: "answer ONLY from tool results", plus a test that guards this rule.
 - Temperature 0 for consistent answers; checkpointer memory for follow-up questions.
+- `reasoning_format="hidden"`: gpt-oss is a reasoning model, and without this its internal
+  reasoning text leaked into the answers.
 
 **Why Groq?** There is no GPU for a local LLM, and small local models are slow and weaker
 at tool calling. Groq's free tier allows enough requests per day for an agent, which needs
@@ -159,18 +162,20 @@ Agent: At 00:03 a person loitered for three minutes at the Main Gate (HIGH alert
 and at 23:40 a possible intrusion was detected with a person climbing in the
 Back Yard (HIGH alert).
 ```
-Agent evaluation: <x>/9 questions correct (`docs/agent_eval.md`), including the
+Agent evaluation: 9/9 questions correct (`docs/agent_eval.md`), including the
 follow-up question and a hallucination check ("Was a helicopter seen?").
 
 **Real video (VLM)**:
 
 ![Sampled frame](images/vlm_frame.jpg)
-<
-Caption (3×3 tiles): ""a parking lot filled with 
-cars and people; a parking lot full of cars; a woman is standing in front of a car; a 
-parking lot with many cars parked in it; a crowd of people standing around a parking lot; 
-a car is parked in a parking lot; a group of people standing in a parking; a group of 
-cars parked in a parking lot""
+
+Caption (3×3 tiles): "a parking lot filled with cars and people; a parking lot full of cars;
+a woman is standing in front of a car; a parking lot with many cars parked in it; a crowd of
+people standing around a parking lot; a car is parked in a parking lot; a group of people
+standing in a parking; a group of cars parked in a parking lot"
+
+Each part separated by ";" is one tile's caption. With the whole frame, BLIP only produced
+"a parking lot full of cars"; the tiles reveal the people.
 
 The real clip produced 0 alerts, which is correct: it is a 34-second daytime scene with no
 suspicious actions, so no rule applies.
@@ -189,7 +194,7 @@ Context memory stayed at 20 events at both sizes. 5.8× more frames produced onl
 alerts, because the cooldown bounds alerts by time rather than frame rate. The real
 bottleneck is the VLM (0.87 s/frame on CPU), not the pipeline.
 
-**Testing**: 73 automated tests (unit, integration, end-to-end, random-input invariants,
+**Testing**: 74 automated tests (unit, integration, end-to-end, random-input invariants,
 emergency scenarios), 72% coverage. The LLM and BLIP are not called in tests: tools are
 tested directly and a fake captioner replaces BLIP. Full details: `docs/testing.md`.
 
@@ -225,6 +230,12 @@ phase-by-phase log is in `AI_USAGE.md`. Examples:
     (fixed with `check_same_thread=False` plus a regression test);
   - a method missing because of a truncated paste;
   - a test accidentally saved in the source file, which the coverage report revealed.
+  - the agent answered "nothing suspicious at night" because the 22:00–05:00 query
+    returned no rows: a midnight-wrap bug in the time filter. The agent had reported the
+    empty result faithfully, so the bug was in my tool, not the LLM. I fixed the filter,
+    added a regression test, and re-ran the evaluation (9/9);
+  - the model's internal reasoning and garbage tokens appeared in answers, fixed with
+    `reasoning_format="hidden"`.
 - **Experimentation**: I noticed that BLIP missed the people in my chosen video. Claude
   explained the cause (384 px resizing); I ran the tiling experiment and recorded the results.
 - **Testing**: Claude generated most tests; I completed the plural-normalisation test by

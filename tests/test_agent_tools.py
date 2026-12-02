@@ -60,3 +60,11 @@ def test_empty_result_is_explicit(tools):
 def test_system_prompt_keeps_grounding_rule():
     # Guards against someone accidentally deleting the anti-hallucination rule.
     assert "ONLY from tool results" in SYSTEM_PROMPT
+
+
+
+def test_night_window_wrapping_midnight(tools):
+    # Regression: 22:00-05:00 used to return nothing (start > end on the same day).
+    out = tools["find_alerts"].invoke({"start_time": "22:00", "end_time": "05:00"})
+    assert "00:00" in out and "23:40" in out
+    assert "17:30" not in out
