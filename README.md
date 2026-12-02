@@ -60,7 +60,7 @@ Requirements: Python 3.11 or 3.12, git, a free Groq API key (console.groq.com).
 No GPU needed: everything runs on CPU.
 
 ```powershell
-git clone <repo-url>
+git clone https://github.com/Sameera-27/drone-security-agent.git
 cd drone-security-agent
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
