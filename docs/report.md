@@ -4,7 +4,7 @@
 
 **Repository:** https://github.com/Sameera-27/drone-security-agent (private, shared with assignments@flytbase.com)
 
-**Demo videos:** (links to be added)
+**Demo videos:** https://drive.google.com/drive/folders/185mt5KAcSuBRf7nam7E4lnNY92iyALwe?usp=drive_link)
 
 ---
 
@@ -201,8 +201,10 @@ bottleneck is the VLM (0.87 s/frame on CPU), not the pipeline.
 emergency scenarios), 72% coverage. The LLM and BLIP are not called in tests: tools are
 tested directly and a fake captioner replaces BLIP. Full details: `docs/testing.md`.
 
-Videos: <Video 1: patrol and alerts>, <Video 2: VLM and tiling>,
-<Video 3: agent>, <Video 4: tests and scalability>.
+Videos: [1. Patrol and alerts] https://drive.google.com/file/d/1A6MwpNoR_qqDjLY5AGGlzxoi1kew_CQA/view?usp=drive_link · 
+[2. VLM and tiling] https://drive.google.com/file/d/1MhGjmE3Sst_jec223_ols5cTpjNDM09E/view?usp=drive_link ·
+[3. Agent] https://drive.google.com/file/d/1tSONfzr5wSCkubcG9gAKZBaQ1zuk3QzN/view?usp=drive_link · 
+[4. Tests and scalability] https://drive.google.com/file/d/1LjpzpPD1DK0B9QPFM3mkC4xy7AH_PR4Z/view?usp=drive_link
 
 ## 7. What I would improve with more time
 

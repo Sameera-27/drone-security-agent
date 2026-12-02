@@ -17,3 +17,8 @@ data/videos/*
 # OS / editor clutter
 .DS_Store
 Thumbs.db
+
+
+# Coverage tool output
+.coverage
+htmlcov/
